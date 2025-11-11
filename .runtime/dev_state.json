@@ -1,0 +1,19 @@
+{
+  "options": {
+    "yaml": "/Users/jeffreywalker/Downloads/VISION AI/configs/default.yaml",
+    "backend": null,
+    "source": null,
+    "width": null,
+    "height": null,
+    "model": null,
+    "cooldown": null,
+    "alerts": "/Users/jeffreywalker/Downloads/VISION AI/logs/alerts.jsonl",
+    "save_clips": null,
+    "record_every_alert": false,
+    "video": null,
+    "loop": false,
+    "ui_port": 8010,
+    "probes": null,
+    "warmup": null
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "name": "any_person",
+    "if": {
+      "cls": "person",
+      "count_gt": 0
+    },
+    "then": [
+      "alert",
+      "record"
+    ]
+  }
+]

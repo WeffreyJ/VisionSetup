@@ -1,0 +1,7 @@
+[
+  {
+    "name": "many_people_in_A",
+    "if": {"zone": "ZoneA", "cls": "person", "count_gt": 1},
+    "then": ["alert"]
+  }
+]

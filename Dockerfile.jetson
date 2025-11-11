@@ -1,0 +1,22 @@
+# L4T base with CUDA/TensorRT
+FROM nvcr.io/nvidia/l4t-base:r36.2.0
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip python3-venv python3-dev \
+    ffmpeg libgl1 libglib2.0-0 && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+
+RUN python3 -m pip install --upgrade pip wheel && \
+    pip3 install "ultralytics==8.3.0" "opencv-python" "fastapi" "uvicorn[standard]" \
+                 "shapely" "pydantic" "numpy" "psutil" "pyyaml" "pytest"
+
+# For TensorRT engines, you’ll generate .engine on-device and point configs/jetson.yaml to it.
+EXPOSE 8000
+CMD ["uvicorn", "vision.api.server:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,1 @@
+"""Posture inference hooks."""

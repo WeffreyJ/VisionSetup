@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-singleui"
+version = "0.1.0"
+description = "Single-window vision pipeline with interactive no-go zones"
+requires-python = ">=3.11"
+dependencies = [
+  "opencv-python",
+  "numpy",
+  "pyyaml",
+  "ultralytics",
+  "pytest"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vision*"]
+
+[project.scripts]
+vision = "vision.cli:main"

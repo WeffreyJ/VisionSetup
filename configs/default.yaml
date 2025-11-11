@@ -1,0 +1,37 @@
+video:
+  source: "0"
+  backend: "auto"
+  width: 640
+  height: 480
+  max_frames: 0
+
+model:
+  weights: "yolo11n.pt"
+  imgsz: 640
+  conf: 0.25
+  iou: 0.45
+  device: "cpu"
+
+tracker:
+  type: "iou"
+  max_lost: 30
+  iou_thresh: 0.2
+
+posture:
+  enabled: true
+  impl: "mock"
+  period_frames: 5
+
+rules:
+  cooldown_s: 5
+
+io:
+  alerts_jsonl: "logs/alerts.jsonl"
+  thumbs_dir: "media/thumbs"
+  zones_path: "configs/zones.json"
+  recordings_dir: "media/clips"
+
+ui:
+  hud: true
+  font_scale_factor: 0.0015
+  show_fps: true

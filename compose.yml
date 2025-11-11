@@ -1,0 +1,14 @@
+services:
+  vision-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./:/app
+    # For Linux with a USB cam, uncomment next two lines:
+    # devices:
+    #   - "/dev/video0:/dev/video0"

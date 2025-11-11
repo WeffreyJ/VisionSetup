@@ -1,0 +1,39 @@
+profile: jetson
+
+video:
+  backend: gstreamer
+  source: 0
+  auto_probe: true
+  probe_indices: [0, 1, 2, 3]
+  width: 1280
+  height: 720
+  imgsz: 384
+  device: cuda
+  warmup: 3
+  frames: 600
+
+model:
+  weights: yolo11n.pt
+  conf: 0.25
+  iou: 0.45
+
+tracker:
+  name: bytetrack
+  iou_thresh: 0.5
+  max_age: 30
+  min_hits: 3
+
+rules:
+  cooldown_s: 5
+
+recorder:
+  enabled: true
+  clip_seconds: 6
+  dir: media/clips
+  events_file: configs/events.json
+  prune_days: 7
+  transcode: true
+
+paths:
+  zones: configs/zones.json
+  rules: configs/rules.json

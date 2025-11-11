@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.python-version
+
+# Virtual envs
+.venv/
+.venv311/
+
+# Build / caches / temp
+build/
+dist/
+.tmp/
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# Local data & artifacts
+logs/
+media/clips/
+media/thumbs/
+src/vision/data/*.mp4
+*.mp4
+*.avi
+*.mov
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
